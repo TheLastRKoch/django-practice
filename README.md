@@ -1,6 +1,6 @@
 # Backend Engineering Practice Lab: Financial Planning Platform
 
-**Target Stack:** Python, Django, Django REST Framework (DRF), SQL (PostgreSQL), Celery, AWS  
+**Target Stack:** Python, Django, Django REST Framework (DRF), SQL (PostgreSQL), Celery  
 **Scenario:** You are maintaining and extending the backend of a financial planning platform that helps users track accounts, project cash flow, and generate recurring financial reports. The codebase mixes established modules with newer features and handles sensitive financial records where accuracy, idempotency, and query performance are critical.
 
 ---
@@ -104,4 +104,29 @@ Frontend and mobile clients need REST endpoints to trigger a projection report, 
 
 ---
 
-## Exercise 5
+## Exercise 5: Production Troubleshooting & AI-Assisted Workflow
+
+### Business Requirement
+On-call alerts report intermittent `MaxRetriesExceededError` spikes on Celery workers during peak hours and occasional `409`/lock contention spikes during batch imports. You will also use an AI coding assistant (such as Cursor or Claude Code) as part of your development and code-review loop.
+
+### Tasks
+1. **Incident Triage Playbook:** Outline a step-by-step investigation across Django application logs, Celery worker/broker metrics, and relational database lock/connection/query metrics.
+2. **AI Coding Tool Workflow:**
+   * Draft a focused prompt for an AI coding tool to audit your cash-flow service and Celery task for edge cases (timezone handling, `Decimal` vs. `float` rounding, `on_commit` ordering, and partial failure states).
+   * Review the AI's output critically: list at least three potential hallucinations, over-engineered abstractions, or subtle bugs you must verify manually before merging.
+
+### Acceptance Criteria
+* Troubleshooting steps map specific symptoms (stuck tasks, DB locks, high latency, memory bloat) to concrete checks and mitigations.
+* AI prompt is specific, grounded in constraints, and avoids asking the tool to blindly rewrite unrelated modules.
+* Manual verification checklist highlights financial precision (`Decimal`), concurrency, and security checks.
+
+---
+
+## Self-Assessment Checklist
+
+Before wrapping up the lab, verify that you can explain and defend:
+* Why `transaction.on_commit` matters when enqueuing Celery tasks from a view or service.
+* When to use `select_for_update()` vs. atomic SQL expressions (`F()`) vs. unique constraints.
+* How `prefetch_related` with `Prefetch` differs from `select_related` and how both affect SQL queries.
+* Why passing model instances or `float` values into Celery tasks causes subtle production bugs.
+* How to roll back a bad migration or bad task deployment safely in production.
