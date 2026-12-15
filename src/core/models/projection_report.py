@@ -15,7 +15,7 @@ class ProjectionReport(models.Model):
     horizon_years = models.CharField()
     result_payload = models.JSONField(default=dict)
     error_message = models.CharField()
-    completion_timestamp = models.DateField()
+    completion_timestamp = models.DateTimeField()
 
     financial_plan = models.ForeignKey(FinancialPlan,
                                        on_delete=models.CASCADE,
